@@ -1,6 +1,8 @@
 // @ts-check
 
 const VIDEO_ID = /^[A-Za-z0-9_-]{11}$/;
+const PLAYLIST_ID = /^[A-Za-z0-9_-]{2,64}$/;
+const PLAYLIST_INDEX = /^[1-9][0-9]{0,4}$/;
 
 /**
  * @param {string | undefined | null} url
@@ -43,12 +45,36 @@ export function videoIdFromUrl(url) {
 }
 
 /**
+ * @typedef {{ list: string, index?: string }} Playlist
+ */
+
+/**
+ * Reads a valid `list` (and `index`, if valid) from a YouTube URL.
+ * @param {string | undefined | null} url
+ * @returns {Playlist | null}
+ */
+export function playlistFromUrl(url) {
+  if (!isYouTubeUrl(url)) return null;
+  const params = new URL(/** @type {string} */ (url)).searchParams;
+  const list = params.get("list");
+  if (!list || !PLAYLIST_ID.test(list)) return null;
+  const index = params.get("index");
+  return index && PLAYLIST_INDEX.test(index) ? { list, index } : { list };
+}
+
+/**
  * @param {unknown} id
  * @param {unknown} seconds current playback time
+ * @param {Playlist | null} [playlist] kept in the URL when given and valid
  * @returns {string | null} watch URL with &t=<s>s, or null if input is invalid
  */
-export function buildTimestampUrl(id, seconds) {
+export function buildTimestampUrl(id, seconds, playlist = null) {
   if (!isValidVideoId(id)) return null;
   if (typeof seconds !== "number" || !Number.isFinite(seconds) || seconds < 0) return null;
-  return `https://www.youtube.com/watch?v=${id}&t=${Math.floor(seconds)}s`;
+  let url = `https://www.youtube.com/watch?v=${id}`;
+  if (playlist && PLAYLIST_ID.test(playlist.list)) {
+    url += `&list=${playlist.list}`;
+    if (playlist.index && PLAYLIST_INDEX.test(playlist.index)) url += `&index=${playlist.index}`;
+  }
+  return `${url}&t=${Math.floor(seconds)}s`;
 }

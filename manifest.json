@@ -22,6 +22,10 @@
     "service_worker": "src/background.js",
     "type": "module"
   },
-  "permissions": ["scripting"],
+  "options_ui": {
+    "page": "src/options.html",
+    "open_in_tab": false
+  },
+  "permissions": ["scripting", "storage"],
   "host_permissions": ["https://www.youtube.com/*"]
 }

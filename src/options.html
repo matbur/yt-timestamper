@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>YT Timestamper settings</title>
+    <style>
+      body {
+        font:
+          14px system-ui,
+          sans-serif;
+        margin: 16px;
+        min-width: 320px;
+      }
+      label {
+        display: flex;
+        gap: 8px;
+        align-items: flex-start;
+      }
+      small {
+        display: block;
+        color: #666;
+        margin-top: 2px;
+      }
+    </style>
+  </head>
+  <body>
+    <label>
+      <input type="checkbox" id="keepPlaylist" />
+      <span>
+        Keep the playlist in the link
+        <small
+          >Keeps <code>list</code> and <code>index</code> from the current URL. When off, the link has only the video
+          and the time.</small
+        >
+      </span>
+    </label>
+    <script type="module" src="options.js"></script>
+  </body>
+</html>

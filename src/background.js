@@ -1,5 +1,6 @@
 // @ts-check
-import { buildTimestampUrl, isValidVideoId, isYouTubeUrl, videoIdFromUrl } from "./youtube.js";
+import { getSettings } from "./settings.js";
+import { buildTimestampUrl, isValidVideoId, isYouTubeUrl, playlistFromUrl, videoIdFromUrl } from "./youtube.js";
 
 const SIZES = [16, 32, 48, 128];
 const ERROR_BADGE_MS = 2000;
@@ -84,7 +85,8 @@ chrome.action.onClicked.addListener(async (tab) => {
   // Values from the page are untrusted; buildTimestampUrl validates both.
   const urlId = videoIdFromUrl(tab.url);
   const id = isValidVideoId(state?.id) ? state.id : urlId;
-  const target = buildTimestampUrl(id, state?.time);
+  const { keepPlaylist } = await getSettings();
+  const target = buildTimestampUrl(id, state?.time, keepPlaylist ? playlistFromUrl(tab.url) : null);
   if (!target) {
     await flashError(tabId);
     return;

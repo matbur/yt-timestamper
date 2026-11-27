@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildTimestampUrl, isValidVideoId, isYouTubeUrl, videoIdFromUrl } from "../src/youtube.js";
+import { buildTimestampUrl, isValidVideoId, isYouTubeUrl, playlistFromUrl, videoIdFromUrl } from "../src/youtube.js";
 
 describe("isYouTubeUrl", () => {
   it.each([
@@ -59,4 +59,48 @@ describe("buildTimestampUrl", () => {
   });
 
   it("rejects an invalid id", () => expect(buildTimestampUrl("x&y=1", 5)).toBeNull());
+
+  it("keeps list and index", () => {
+    expect(buildTimestampUrl("dQw4w9WgXcQ", 30, { list: "PLabc_123", index: "4" })).toBe(
+      "https://www.youtube.com/watch?v=dQw4w9WgXcQ&list=PLabc_123&index=4&t=30s",
+    );
+  });
+
+  it("keeps list without index", () => {
+    expect(buildTimestampUrl("dQw4w9WgXcQ", 30, { list: "PLabc_123" })).toBe(
+      "https://www.youtube.com/watch?v=dQw4w9WgXcQ&list=PLabc_123&t=30s",
+    );
+  });
+
+  it("drops an invalid list", () => {
+    expect(buildTimestampUrl("dQw4w9WgXcQ", 30, { list: "a&b=c", index: "4" })).toBe(
+      "https://www.youtube.com/watch?v=dQw4w9WgXcQ&t=30s",
+    );
+  });
+
+  it("drops an invalid index", () => {
+    expect(buildTimestampUrl("dQw4w9WgXcQ", 30, { list: "PLabc_123", index: "0" })).toBe(
+      "https://www.youtube.com/watch?v=dQw4w9WgXcQ&list=PLabc_123&t=30s",
+    );
+  });
+});
+
+describe("playlistFromUrl", () => {
+  const base = "https://www.youtube.com/watch?v=dQw4w9WgXcQ";
+
+  it("reads list and index", () => {
+    expect(playlistFromUrl(`${base}&list=PLabc_123&index=4&t=10s&pp=xyz`)).toEqual({ list: "PLabc_123", index: "4" });
+  });
+
+  it("reads list without index", () =>
+    expect(playlistFromUrl(`${base}&list=PLabc_123`)).toEqual({ list: "PLabc_123" }));
+
+  it("skips an invalid index", () => {
+    expect(playlistFromUrl(`${base}&list=PLabc_123&index=-1`)).toEqual({ list: "PLabc_123" });
+  });
+
+  it.each([base, `${base}&list=`, `${base}&list=a%26b`, "https://example.com/watch?list=PLabc_123"])(
+    "returns null for %s",
+    (url) => expect(playlistFromUrl(url)).toBeNull(),
+  );
 });

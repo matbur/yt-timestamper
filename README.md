@@ -7,6 +7,14 @@ A Chrome extension that, in one click, reloads the current YouTube video at its 
 - On a YouTube page without a video (e.g. the home page) the click does nothing and the icon shows a red `!` for 2 s.
 - Shorts (`/shorts/<id>`) are redirected to the regular `/watch?v=<id>&t=…s` page.
 
+## Settings
+
+Right-click the icon → **Options** (or **Details → Extension options** in `chrome://extensions`).
+
+- **Keep the playlist in the link** (on by default): the new URL keeps `list` and `index` from the current one, e.g. `…/watch?v=<id>&list=<list>&index=4&t=30s`. When off, the URL has only `v` and `t`.
+
+Other parameters (`pp`, `si`, the old `t`, …) are always dropped. The setting is stored in `chrome.storage.sync` and applies on the next click.
+
 ## Installation
 
 1. Open `chrome://extensions` and turn on **Developer mode** (top right).
@@ -24,6 +32,7 @@ No build step is needed. After changing the code, click the reload button on the
 ## Permissions
 
 - `scripting`: read the playback time from the page.
+- `storage`: save the settings.
 - `https://www.youtube.com/*`: see the URL of YouTube tabs and run the script there. The extension has no access to other sites.
 
 ## Limitations
