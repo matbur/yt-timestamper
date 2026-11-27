@@ -1,0 +1,21 @@
+assets/icon-color.svg
+  s_04054d819ae241::t_07fdd71aa9b1eb 2-5
+assets/icon-gray.svg
+  s_04054d819ae241::t_07fdd71aa9b1eb 2-5
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "81f20f47f1e6231feab376846fa86518da63e9ba",
+  "prompts": {},
+  "sessions": {
+    "s_04054d819ae241": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_de3763e01ffeBhlz99kWd51ocr",
+        "model": "claude-opus-5.5"
+      },
+      "human_author": "matbur <mateusz@burniak.pl>"
+    }
+  }
+}
