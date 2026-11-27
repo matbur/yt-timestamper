@@ -1,3 +1,8 @@
+<p align="center">
+  <img src="icons/color-128.png" width="128" height="128" alt="YT Timestamper logo">
+  <img src="icons/gray-128.png" width="128" height="128" alt="YT Timestamper logo, inactive">
+</p>
+
 # YT Timestamper (Chrome)
 
 A Chrome extension that, in one click, reloads the current YouTube video at its current playback time. The tab goes to `https://www.youtube.com/watch?v=<id>&t=<seconds>s`, so the address bar holds a link to that exact moment.
