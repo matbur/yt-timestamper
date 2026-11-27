@@ -1,0 +1,38 @@
+src/youtube.js
+  s_04054d819ae241::t_8e0c417c6ffdce 4-5,47-64,68,71,74-79
+src/settings.js
+  s_04054d819ae241::t_5c4894e68fff4f 1-17
+manifest.json
+  s_04054d819ae241::t_e108c795f5e5e4 25-29
+README.md
+  s_04054d819ae241::t_2151b934766ef3 10-17
+  s_04054d819ae241::t_ef4c2b538c4afa 35
+src/options.html
+  s_04054d819ae241::t_623110d39707cd 1-7,11-30,35-39
+  s_04054d819ae241::t_70338143029848 8-10,31-34
+src/options.js
+  s_04054d819ae241::t_91cb946382aef5 1-12
+src/background.js
+  s_04054d819ae241::t_40cc77d5d96b19 2-3
+  s_04054d819ae241::t_4d4f8bbbc36f91 88-89
+test/youtube.test.js
+  s_04054d819ae241::t_187927d03476d8 62-94,97-105
+  s_04054d819ae241::t_70338143029848 95-96
+  s_04054d819ae241::t_e15907ab396c05 2
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "74ea79c4ca40e81b5b181a6f74c150d927c588c7",
+  "prompts": {},
+  "sessions": {
+    "s_04054d819ae241": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_de3763e01ffeBhlz99kWd51ocr",
+        "model": "claude-opus-5.5"
+      },
+      "human_author": "matbur <mateusz@burniak.pl>"
+    }
+  }
+}
