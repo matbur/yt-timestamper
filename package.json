@@ -1,0 +1,24 @@
+{
+  "name": "yt-timestamper",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Chrome extension that redirects the current YouTube tab to the same video at the current timestamp.",
+  "author": "matbur",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "lint": "eslint . && prettier --check .",
+    "fix-lint": "eslint --fix . && prettier --write .",
+    "typecheck": "tsc --noEmit -p jsconfig.json",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/chrome": "^0.3.8",
+    "eslint": "^10.15.0",
+    "globals": "^17.14.0",
+    "prettier": "^3.10.1",
+    "typescript": "^5.9.0",
+    "vitest": "^5.1.2"
+  }
+}
